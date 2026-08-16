@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laela Mom & Baby Care | Professional Home Care Services</title>
+    <!-- CSS Internal dengan Prefix Unik 'lmbc-' untuk menghindari bentrok dengan template Blogger -->
+    <style>
+        /* CSS Reset & Variables */
+        :root {
+            --lmbc-primary: #075e54;
+            --lmbc-primary-light: #128c7e;
+            --lmbc-secondary: #92C9DE;
+            --lmbc-accent: #F5E9E6;
+            --lmbc-bg-light: #FAF7F5;
+            --lmbc-text-dark: #111111;
+            --lmbc-text-muted: #555555;
+            --lmbc-white: #ffffff;
+            --lmbc-gold: #FFC107;
+            --lmbc-font-family: "Comic Sans MS", "Chalkboard SE", "Comic Neue", sans-serif;
+            --lmbc-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --lmbc-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+            --lmbc-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.06);
+            --lmbc-shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.1);
+        }
+
+        .lmbc-wrapper {
+            font-family: var(--lmbc-font-family);
+            background-color: var(--lmbc-bg-light);
+            color: var(--lmbc-text-dark);
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .lmbc-wrapper * {
+            box-sizing: border-box;
+        }
+
+        /* Container */
+        .lmbc-container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Section Spacing */
+        .lmbc-section {
+            padding: 80px 0;
+        }
+
+        .lmbc-section-alt {
+            background-color: var(--lmbc-accent);
+            padding: 80px 0;
+            border-radius: 40px;
+            margin: 0 16px;
+        }
+
+        /* Section Header */
+        .lmbc-sec-header {
+            text-align: center;
+            max-width: 650px;
+            margin: 0 auto 50px auto;
+        }
+
+        .lmbc-sec-title {
+            font-size: 32px;
+            color: var(--lmbc-primary);
+            margin-bottom: 12px;
+            font-weight: 800;
+            position: relative;
+            display: inline-block;
+        }
+
+        .lmbc-sec-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--lmbc-secondary);
+            margin: 8px auto 0 auto;
+            border-radius: 2px;
+        }
+
+        .lmbc-sec-desc {
+            font-size: 16px;
+            color: var(--lmbc-text-muted);
+        }
+
+        /* Navigation / Header */
+        .lmbc-header {
+            background-color: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--lmbc-shadow-sm);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .lmbc-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .lmbc-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .lmbc-brand-logo {
+            width: 45px;
+            height: 45px;
+            background-color: var(--lmbc-primary);
+            color: var(--lmbc-white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 20px;
+            box-shadow: 0 4px 10px rgba(7, 94, 84, 0.2);
+        }
+
+        .lmbc-brand-text {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--lmbc-primary);
+        }
+
+        .lmbc-nav-cta {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        /* Buttons */
+        .lmbc-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-weight: bold;
+            font-size: 15px;
+            padding: 12px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            transition: var(--lmbc-transition);
+            cursor: pointer;
+            border: none;
+            box-shadow: var(--lmbc-shadow-sm);
+        }
+
+        .lmbc-btn-primary {
+            background-color: var(--lmbc-primary-light);
+            color: var(--lmbc-white);
+        }
+
+        .lmbc-btn-primary:hover {
+            background-color: var(--lmbc-primary);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(18, 140, 126, 0.3);
+        }
+
+        .lmbc-btn-secondary {
+            background-color: var(--lmbc-secondary);
+            color: var(--lmbc-text-dark);
+        }
+
+        .lmbc-btn-secondary:hover {
+            background-color: #7bb5cc;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(146, 201, 222, 0.3);
+        }
+
+        /* Hero Section */
+        .lmbc-hero {
+            background: linear-gradient(135deg, var(--lmbc-white) 0%, var(--lmbc-accent) 100%);
+            padding: 100px 0 120px 0;
+            border-bottom-left-radius: 60px;
+            border-bottom-right-radius: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lmbc-hero::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(146, 201, 222, 0.4) 0%, rgba(255,255,255,0) 70%);
+            top: -100px;
+            right: -50px;
+            z-index: 1;
+        }
+
+        .lmbc-hero-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .lmbc-hero-badge {
+            background-color: rgba(7, 94, 84, 0.08);
+            color: var(--lmbc-primary);
+            font-size: 14px;
+            font-weight: 700;
+            padding: 6px 16px;
+            border-radius: 20px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(7, 94, 84, 0.15);
+            display: inline-block;
+        }
+
+        .lmbc-hero-title {
+            font-size: 48px;
+            line-height: 1.2;
+            color: var(--lmbc-primary);
+            margin: 0 0 20px 0;
+            font-weight: 800;
+        }
+
+        .lmbc-hero-title span {
+            color: var(--lmbc-text-dark);
+        }
+
+        .lmbc-hero-desc {
+            font-size: 18px;
+            color: var(--lmbc-text-muted);
+            margin-bottom: 36px;
+            line-height: 1.6;
+        }
+
+        /* Coverage Section */
+        .lmbc-coverage-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .lmbc-coverage-card {
+            background-color: var(--lmbc-white);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--lmbc-shadow-sm);
+            border: 1px solid rgba(0, 0, 0, 0.03);
+            transition: var(--lmbc-transition);
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .lmbc-coverage-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--lmbc-shadow-md);
+            border-color: var(--lmbc-secondary);
+        }
+
+        .lmbc-coverage-icon {
+            font-size: 32px;
+            line-height: 1;
+        }
+
+        .lmbc-coverage-info h4 {
+            margin: 0 0 8px 0;
+            font-size: 18px;
+            color: var(--lmbc-primary);
+            font-weight: 700;
+        }
+
+        .lmbc-coverage-info p {
+            margin: 0;
+            color: var(--lmbc-text-muted);
+            font-size: 14px;
+        }
+
+        /* Category Group Section */
+        .lmbc-category-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .lmbc-category-col {
+            flex: 1;
+            min-width: 300px;
+            background-color: var(--lmbc-white);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: var(--lmbc-shadow-md);
+            border: 1px solid rgba(0, 0, 0, 0.02);
+        }
+
+        .lmbc-category-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+            border-bottom: 2px dashed rgba(146, 201, 222, 0.4);
+            padding-bottom: 16px;
+        }
+
+        .lmbc-category-icon {
+            font-size: 28px;
+        }
+
+        .lmbc-category-title {
+            margin: 0;
+            font-size: 20px;
+            color: var(--lmbc-primary);
+            font-weight: 800;
+        }
+
+        .lmbc-category-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .lmbc-category-item {
+            padding: 14px 0;
+            border-bottom: 1px dashed rgba(0, 0, 0, 0.08);
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .lmbc-category-item:last-child {
+            border-bottom: none;
+        }
+
+        .lmbc-item-bullet {
+            color: var(--lmbc-primary-light);
+            font-weight: bold;
+        }
+
+        .lmbc-item-text {
+            font-size: 15px;
+            color: var(--lmbc-text-dark);
+        }
+
+        .lmbc-item-text strong {
+            display: block;
+            font-size: 16px;
+            margin-bottom: 2px;
+        }
+
+        /* Our Services Section */
+        .lmbc-services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+        }
+
+        .lmbc-service-card {
+            background-color: var(--lmbc-white);
+            border-radius: 20px;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: var(--lmbc-shadow-sm);
+            border: 1px solid rgba(0, 0, 0, 0.03);
+            transition: var(--lmbc-transition);
+        }
+
+        .lmbc-service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--lmbc-shadow-lg);
+            background-color: #fafdfd;
+            border-color: var(--lmbc-secondary);
+        }
+
+        .lmbc-service-emoji {
+            font-size: 40px;
+            margin-bottom: 16px;
+            display: inline-block;
+            transition: var(--lmbc-transition);
+        }
+
+        .lmbc-service-card:hover .lmbc-service-emoji {
+            transform: scale(1.2) rotate(5deg);
+        }
+
+        .lmbc-service-name {
+            margin: 0 0 10px 0;
+            font-size: 18px;
+            color: var(--lmbc-primary);
+            font-weight: 700;
+        }
+
+        .lmbc-service-desc {
+            margin: 0;
+            font-size: 13px;
+            color: var(--lmbc-text-muted);
+            line-height: 1.5;
+        }
+
+        /* Testimonial Section */
+        .lmbc-testi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .lmbc-testi-card {
+            background-color: var(--lmbc-white);
+            border-radius: 24px;
+            padding: 35px;
+            box-shadow: var(--lmbc-shadow-md);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .lmbc-testi-stars {
+            color: var(--lmbc-gold);
+            font-size: 18px;
+            margin-bottom: 16px;
+        }
+
+        .lmbc-testi-text {
+            font-size: 15px;
+            font-style: italic;
+            color: var(--lmbc-text-dark);
+            margin: 0 0 20px 0;
+            line-height: 1.6;
+        }
+
+        .lmbc-testi-user {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .lmbc-user-avatar {
+            width: 44px;
+            height: 44px;
+            background-color: var(--lmbc-secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: var(--lmbc-primary);
+            font-size: 16px;
+        }
+
+        .lmbc-user-meta {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .lmbc-user-name {
+            font-weight: 800;
+            font-size: 15px;
+            color: var(--lmbc-primary);
+        }
+
+        .lmbc-user-loc {
+            font-size: 12px;
+            color: var(--lmbc-text-muted);
+        }
+
+        /* Footer Section */
+        .lmbc-footer {
+            background-color: var(--lmbc-primary);
+            color: var(--lmbc-white);
+            padding: 60px 0 30px 0;
+            border-top-left-radius: 40px;
+            border-top-right-radius: 40px;
+        }
+
+        .lmbc-footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .lmbc-footer-logo-area {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .lmbc-footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .lmbc-footer-logo-circle {
+            width: 40px;
+            height: 40px;
+            background-color: var(--lmbc-white);
+            color: var(--lmbc-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 18px;
+        }
+
+        .lmbc-footer-logo-text {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--lmbc-white);
+        }
+
+        .lmbc-footer-desc {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.5;
+        }
+
+        .lmbc-footer-title {
+            font-size: 18px;
+            font-weight: 800;
+            margin: 0 0 20px 0;
+            position: relative;
+        }
+
+        .lmbc-footer-title::after {
+            content: '';
+            display: block;
+            width: 30px;
+            height: 3px;
+            background-color: var(--lmbc-secondary);
+            margin-top: 6px;
+            border-radius: 2px;
+        }
+
+        .lmbc-footer-address {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+        }
+
+        .lmbc-footer-address strong {
+            color: var(--lmbc-white);
+        }
+
+        .lmbc-footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .lmbc-footer-link {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-size: 14px;
+            transition: var(--lmbc-transition);
+        }
+
+        .lmbc-footer-link:hover {
+            color: var(--lmbc-secondary);
+            padding-left: 4px;
+        }
+
+        .lmbc-maps-link {
+            color: var(--lmbc-secondary) !important;
+            text-decoration: underline !important;
+            font-weight: bold;
+        }
+
+        .lmbc-maps-link:hover {
+            color: var(--lmbc-white) !important;
+        }
+
+        .lmbc-copyright {
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 24px;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Floating WhatsApp Button */
+        .lmbc-float-wa {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: #25d366;
+            color: var(--lmbc-white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            z-index: 9999;
+            transition: var(--lmbc-transition);
+        }
+
+        .lmbc-float-wa:hover {
+            transform: scale(1.1) rotate(10deg);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
+        }
+
+        .lmbc-float-wa svg {
+            width: 32px;
+            height: 32px;
+            fill: currentColor;
+        }
+
+        /* Animations */
+        @keyframes lmbc-pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+            }
+            70% {
+                transform: scale(1.05);
+                box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
+
+        .lmbc-float-wa {
+            animation: lmbc-pulse 2s infinite;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 991px) {
+            .lmbc-hero {
+                padding: 80px 0 90px 0;
+            }
+            .lmbc-hero-title {
+                font-size: 38px;
+            }
+            .lmbc-section {
+                padding: 60px 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .lmbc-nav {
+                height: 70px;
+            }
+            .lmbc-nav-cta {
+                gap: 8px;
+            }
+            .lmbc-btn {
+                padding: 10px 20px;
+                font-size: 14px;
+            }
+            .lmbc-brand-text {
+                font-size: 17px;
+            }
+            .lmbc-brand-logo {
+                width: 38px;
+                height: 38px;
+                font-size: 16px;
+            }
+            .lmbc-hero-title {
+                font-size: 30px;
+            }
+            .lmbc-hero-desc {
+                font-size: 15px;
+                margin-bottom: 24px;
+            }
+            .lmbc-category-col {
+                padding: 24px;
+            }
+            .lmbc-section-alt {
+                margin: 0 8px;
+                border-radius: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="lmbc-wrapper">
+
+        <!-- Navigation Header -->
+        <header class="lmbc-header">
+            <div class="lmbc-container">
+                <nav class="lmbc-nav">
+                    <a href="#" class="lmbc-brand">
+                        <div class="lmbc-brand-logo">L</div>
+                        <span class="lmbc-brand-text">Laela Mom & Baby Care</span>
+                    </a>
+                    <div class="lmbc-nav-cta">
+                        <a href="https://wa.me/6285714285605" target="_blank" class="lmbc-btn lmbc-btn-primary">
+                            <span>Hubungi Bidan</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="lmbc-hero">
+            <div class="lmbc-container">
+                <div class="lmbc-hero-content">
+                    <div class="lmbc-hero-badge">Profesional & Terpercaya</div>
+                    <h1 class="lmbc-hero-title">Laela <span>"Mom & Baby Care"</span></h1>
+                    <p class="lmbc-hero-desc">
+                        Layanan kunjungan rumah (Home Care) perawatan ibu dan bayi secara menyeluruh oleh Bidan berpengalaman. Kami membawa kebahagiaan dan kehangatan medis langsung ke tempat tidur Anda untuk kenyamanan yang tak ternilai.
+                    </p>
+                    <a href="https://wa.me/6285714285605" target="_blank" class="lmbc-btn lmbc-btn-primary" style="padding: 16px 36px; font-size: 16px;">
+                        <span>Konsultasi Lewat WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Services Section -->
+        <section class="lmbc-section">
+            <div class="lmbc-container">
+                <div class="lmbc-sec-header">
+                    <h2 class="lmbc-sec-title">Layanan Unggulan Kami</h2>
+                    <p class="lmbc-sec-desc">Kompilasi perawatan terintegrasi untuk tumbuh kembang buah hati dan masa nifas yang nyaman bagi Ibu.</p>
+                </div>
+                <div class="lmbc-services-grid">
+                    <!-- Service 1 -->
+                    <div class="lmbc-service-card">
+                        <span class="lmbc-service-emoji">🍼</span>
+                        <h3 class="lmbc-service-name">Konsultasi ASI</h3>
+                        <p class="lmbc-service-desc">Panduan komprehensif posisi pelekatan menyusui yang benar dan solusi kendala puting.</p>
+                    </div>
+                    <!-- Service 2 -->
+                    <div class="lmbc-service-card">
+                        <span class="lmbc-service-emoji">👶</span>
+                        <h3 class="lmbc-service-name">Baby Spa</h3>
+                        <p class="lmbc-service-desc">Sesi stimulasi motorik air hangat dan massage lembut khusus agar buah hati aktif riang.</p>
+                    </div>
+                    <!-- Service 3 -->
+                    <div class="lmbc-service-card">
+                        <span class="lmbc-service-emoji">🤱</span>
+                        <h3 class="lmbc-service-name">Pijat Laktasi</h3>
+                        <p class="lmbc-service-desc">Teknik pemijatan efektif untuk melancarkan saluran ASI yang tersumbat atau bengkak.</p>
+                    </div>
+                    <!-- Service 4 -->
+                    <div class="lmbc-service-card">
+                        <span class="lmbc-service-emoji">🏡</span>
+                        <h3 class="lmbc-service-name">Home Care</h3>
+                        <p class="lmbc-service-desc">Bidan kami berkunjung langsung ke rumah, menjamin kepraktisan dan kebersihan optimal.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Structured Category Group Section -->
+        <section class="lmbc-section-alt">
+            <div class="lmbc-container">
+                <div class="lmbc-sec-header">
+                    <h2 class="lmbc-sec-title">Grup Kategori Perawatan</h2>
+                    <p class="lmbc-sec-desc">Kami menyediakan perawatan terstruktur yang dirancang khusus untuk memenuhi kebutuhan vital Ibu & Anak.</p>
+                </div>
+                <div class="lmbc-category-flex">
+                    <!-- Kategori Perawatan Anak -->
+                    <div class="lmbc-category-col">
+                        <div class="lmbc-category-header">
+                            <span class="lmbc-category-icon">👶</span>
+                            <h3 class="lmbc-category-title">Perawatan Anak (Baby Care)</h3>
+                        </div>
+                        <ul class="lmbc-category-list">
+                            <li class="lmbc-category-item">
+                                <span class="lmbc-item-bullet">--</span>
+                                <span class="lmbc-item-text">
+                                    <strong>Baby Massage</strong> Pijat tumbuh kembang ceria guna memperlancar pencernaan dan merangsang tidur lelap bayi.
+                                </span>
+                            </li>
+                            <li class="lmbc-category-item">
+                                <span class="lmbc-item-bullet">--</span>
+                                <span class="lmbc-item-text">
+                                    <strong>Baby Spa & Bath</strong> Mandi busa air hangat dikombinasikan dengan latihan renang sensorik yang menyegarkan.
+                                </span>
+                            </li>
+                            <li class="lmbc-category-item">
+                                <span class="lmbc-item-bullet">--</span>
+                                <span class="lmbc-item-text">
+                                    <strong>Terapi Uap Batuk Pilek</strong> Nebulizer uap herbal alami untuk melonggarkan pernapasan mampet akibat flu.
+                                </span>
+                            </li>
+                            <li class="lmbc-category-item">
+                                <span class="lmbc-item-bullet">--</span>
+                                <span class="lmbc-item-text">
+                                    <strong>Tindik Medis</strong> Tindik telinga steril menggunakan alat standar klinis demi tingkat keamanan tinggi tanpa infeksi.
+                                </span>
+                            </li>
+                            <li class="lmbc-category-item">
+                                <span class="lmbc-item-bullet">--</span>
+                                <span class="lmbc-item-text">
+                                    <strong>Cukur Rambut Newborn</strong> Pencukuran rambut pertama bayi secara steril dan bersih sesuai prinsip medis higienis.
+                                </span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Kategori Perawatan Ibu -->
+                    <div class="lmbc-category-col">
+                        <div class="lmbc-category-header">
+                            <span class="lmbc-category-icon">🤱</span>
+                            <h3 class="lmbc-category-title">Perawatan Ibu (Mom Care)</h3>
+                        </div>
+                        <ul class="lmbc-category-list">
+                            <li class="lmbc-category-item">
+                                <span class="lmbc-item-bullet">--</span>
+                                <span class="lmbc-item-text">
+                                    <strong>Pijat Laktasi Lancar ASI</strong> Relaksasi dan stimulasi payudara tersumbat demi kelancaran nutrisi emas si kecil.
+                                </span>
+                            </li>
+                            <li class="lmbc-category-item">
+                                <span class="lmbc-item-bullet">--</span>
+                                <span class="lmbc-item-text">
+                                    <strong>Pijat Oksitosin</strong> Sentuhan pijat rileks pada punggung ibu untuk merangsang produksi hormon bahagia pemicu ASI.
+                                </span>
+                            </li>
+                            <li class="lmbc-category-item">
+                                <span class="lmbc-item-bullet">--</span>
+                                <span class="lmbc-item-text">
+                                    <strong>Perawatan Pascamelahirkan</strong> Perawatan nifas menyeluruh meliputi pijat pascamelahirkan, bengkung korset, dan perawatan tali pusat.
+                                </span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Area Operasional Section -->
+        <section class="lmbc-section">
+            <div class="lmbc-container">
+                <div class="lmbc-sec-header">
+                    <h2 class="lmbc-sec-title">Wilayah Operasional Kunjungan</h2>
+                    <p class="lmbc-sec-desc">Bidan profesional kami siap mendatangi rumah Anda di area cakupan operasional berikut ini.</p>
+                </div>
+                <div class="lmbc-coverage-grid">
+                    <!-- Area 1 -->
+                    <div class="lmbc-coverage-card">
+                        <span class="lmbc-coverage-icon">🏠</span>
+                        <div class="lmbc-coverage-info">
+                            <h4>Bekasi (Homebase)</h4>
+                            <p>Layanan utama dan respon kunjungan rumah paling cepat di seluruh kecamatan wilayah Kota & Kabupaten Bekasi.</p>
+                        </div>
+                    </div>
+                    <!-- Area 2 -->
+                    <div class="lmbc-coverage-card">
+                        <span class="lmbc-coverage-icon">🗺️</span>
+                        <div class="lmbc-coverage-info">
+                            <h4>Bogor & Depok</h4>
+                            <p>Kunjungan terjadwal khusus untuk mendampingi masa menyusui dan spa bayi di wilayah Depok serta pinggiran Bogor.</p>
+                        </div>
+                    </div>
+                    <!-- Area 3 -->
+                    <div class="lmbc-coverage-card">
+                        <span class="lmbc-coverage-icon">🏙️</span>
+                        <div class="lmbc-coverage-info">
+                            <h4>DKI Jakarta</h4>
+                            <p>Menjangkau seluruh wilayah DKI Jakarta (Timur, Selatan, Pusat, Barat, Utara) untuk layanan perawatan privat eksklusif.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="lmbc-section-alt">
+            <div class="lmbc-container">
+                <div class="lmbc-sec-header">
+                    <h2 class="lmbc-sec-title">Kata Para Ibu Muda</h2>
+                    <p class="lmbc-sec-desc">Ulasan jujur dan penuh kebahagiaan dari para ibu yang telah merasakan sentuhan medis ramah Bidan Laela.</p>
+                </div>
+                <div class="lmbc-testi-grid">
+                    <!-- Testi 1 -->
+                    <div class="lmbc-testi-card">
+                        <div>
+                            <div class="lmbc-testi-stars">★★★★★</div>
+                            <p class="lmbc-testi-text">
+                                "Sangat bersyukur bertemu Bidan Laela! ASI saya yang tadinya macet total, keras dan bikin stres langsung berangsur lancar deras setelah dipijat laktasi. Cara penjelasannya sangat penyabar dan menenangkan hati."
+                            </p>
+                        </div>
+                        <div class="lmbc-testi-user">
+                            <div class="lmbc-user-avatar">BR</div>
+                            <div class="lmbc-user-meta">
+                                <span class="lmbc-user-name">Bunda Riska</span>
+                                <span class="lmbc-user-loc">Bekasi Selatan</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Testi 2 -->
+                    <div class="lmbc-testi-card">
+                        <div>
+                            <div class="lmbc-testi-stars">★★★★★</div>
+                            <p class="lmbc-testi-text">
+                                "Layanan Home Care-nya sangat tepat waktu! Sangat praktis buat saya yang baru saja melahirkan caesar dan masih belum bisa bepergian jauh. Anak saya juga senang sekali dipijat, langsung tidur nyenyak setelahnya."
+                            </p>
+                        </div>
+                        <div class="lmbc-testi-user">
+                            <div class="lmbc-user-avatar">BA</div>
+                            <div class="lmbc-user-meta">
+                                <span class="lmbc-user-name">Bunda Amalia</span>
+                                <span class="lmbc-user-loc">Jakarta Timur</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer Section -->
+        <footer class="lmbc-footer">
+            <div class="lmbc-container">
+                <div class="lmbc-footer-grid">
+                    <!-- Column 1 -->
+                    <div class="lmbc-footer-logo-area">
+                        <div class="lmbc-footer-logo">
+                            <div class="lmbc-footer-logo-circle">L</div>
+                            <span class="lmbc-footer-logo-text">Laela Mom & Baby Care</span>
+                        </div>
+                        <p class="lmbc-footer-desc">
+                            Mendampingi tumbuh kembang bayi yang sehat dan mendukung kenyamanan pascamelahirkan untuk para Bunda terhebat.
+                        </p>
+                    </div>
+                    <!-- Column 2 -->
+                    <div>
+                        <h4 class="lmbc-footer-title">Alamat & Kontak</h4>
+                        <p class="lmbc-footer-address">
+                            <strong>Lokasi Utama:</strong><br>
+                            Gg. Kecapi, RT.001/RW.003, Cikiwul (Ciketing Udik), Kec. Bantar Gebang, Kota Bks, Jawa Barat 17153.<br><br>
+                            <strong>WhatsApp:</strong> 085714285605
+                        </p>
+                    </div>
+                    <!-- Column 3 -->
+                    <div>
+                        <h4 class="lmbc-footer-title">Tautan Bantuan</h4>
+                        <div class="lmbc-footer-links">
+                            <a href="https://wa.me/6285714285605" target="_blank" class="lmbc-footer-link">Hubungi via WhatsApp (Tautan Cepat)</a>
+                            <a href="https://www.google.com/maps/dir/?api=1&destination=Laela+Mom+%26+Baby+Care+Bekasi" target="_blank" class="lmbc-footer-link lmbc-maps-link">
+                                Rute Petunjuk Arah Google Maps (PC & HP) 🗺️
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="lmbc-copyright">
+                    <p>&copy; 2026 Laela Mom & Baby Care. Hak Cipta Dilindungi Undang-Undang.</p>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Floating WhatsApp Button -->
+        <a href="https://wa.me/6285714285605" target="_blank" class="lmbc-float-wa" title="Hubungi Kami Lewat WhatsApp">
+            <svg viewBox="0 0 24 24">
+                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.513 2.262 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.717-1.456L0 24zm6.59-4.846c1.6.95 3.598 1.45 5.417 1.451 5.485 0 9.948-4.41 9.952-9.83 0-2.628-1.022-5.1-2.877-6.958-1.854-1.859-4.324-2.883-6.958-2.884-5.494 0-9.957 4.411-9.961 9.831 0 1.942.509 3.84 1.474 5.513L2.68 21.28l4.966-1.306L6.648 19.154zM17.91 14.3c-.3-.15-1.77-.872-2.04-.972-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.18.2-.35.22-.65.07-1.15-.572-1.928-1.01-2.7-2.33-.2-.35-.02-.54.15-.71.15-.15.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.38-.02-.53-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-.1.97-.1 2.4s1.05 2.8 1.2 3c.15.2 2.07 3.16 5.02 4.43.7.3 1.25.48 1.68.62.7.22 1.34.19 1.84.11.56-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35z"/>
+            </svg>
+        </a>
+
+    </div>
+
+</body>
+</html>

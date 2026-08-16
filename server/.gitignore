@@ -1,0 +1,45 @@
+# ==========================================
+# 1. FILE RAHASIA & KEAMANAN (SANGAT PENTING!)
+# ==========================================
+# Menyembunyikan file .env yang berisi API Key Gemini asli Anda.
+# Ini WAJIB agar kunci rahasia Anda tidak dicuri orang lain saat di-upload ke GitHub.
+.env
+.env.local
+.env.development.local
+.env.production.local
+
+# ==========================================
+# 2. NODE.JS & NPM (FOLDER PENYIMPANAN LIBRARY)
+# ==========================================
+# Mengabaikan folder node_modules hasil npm install karena ukurannya sangat besar.
+# Orang lain cukup ketik 'npm install' untuk mengunduhnya sendiri nanti.
+node_modules/
+/server/node_modules/
+
+# Mengabaikan file log / catatan error otomatis dari sistem npm
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ==========================================
+# 3. FOLDER UNGGALAN MULTER (FILE SEMENTARA)
+# ==========================================
+# Jika ke depannya multer Anda menyimpan file fisik ke folder 'uploads/'
+# folder ini akan diabaikan agar GitHub Anda tidak penuh dengan foto uji coba.
+uploads/
+/server/uploads/
+
+# ==========================================
+# 4. TEKS EDITOR & SISTEM OPERASI (SAMPAH OS)
+# ==========================================
+# Mengabaikan folder konfigurasi internal Visual Studio Code
+.vscode/
+.idea/
+
+# Mengabaikan file indeks otomatis buatan Windows Explorer
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+
+

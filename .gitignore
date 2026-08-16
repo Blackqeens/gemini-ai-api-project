@@ -1,0 +1,26 @@
+# ==========================================
+# 1. FILE RAHASIA & KEAMANAN (SANGAT PENTING!)
+# ==========================================
+# Ini akan otomatis menyembunyikan file .env yang Anda buat di Langkah 1
+# sehingga API Key Anda aman dan tidak akan pernah ter-upload ke GitHub.
+.env
+.env.local
+.env.development.local
+
+# ==========================================
+# 2. NODE.JS & NPM SAMPAH
+# ==========================================
+node_modules/
+/server/node_modules/
+npm-debug.log*
+yarn-debug.log*
+
+# ==========================================
+# 3. PYTHON & SISTEM SAMPAH
+# ==========================================
+venv/
+.venv/
+__pycache__/
+Thumbs.db
+.DS_Store
+
